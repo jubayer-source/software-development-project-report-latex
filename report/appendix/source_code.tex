@@ -1,0 +1,161 @@
+% Appendix - using unnumbered chapter to avoid "Chapter" prefix
+\chapter*{APPENDIX}
+\addcontentsline{toc}{chapter}{APPENDIX}
+\setcounter{section}{0}  % Reset section counter to start from A.1
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\thesubsection}{A.\arabic{section}.\arabic{subsection}}
+
+The complete source code (3,430 lines across 4 C files with dynamic product management capabilities), binary databases, and comprehensive documentation are publicly available on GitHub \cite{githubproject} for review, verification, and educational purposes.
+
+\section{GitHub Repository}
+
+\begin{center}
+\begin{tabular}{|p{0.9\textwidth}|}
+\hline
+\centering
+\Large\textbf{E-Shop Project Repository}\\[0.3cm]
+\normalsize\url{https://github.com/jubayer-source/e-commerce-project}\\[0.2cm]
+\small\textit{Complete source code: launcher.c, e-shop.c, admin-panel.c, sync-tool.c}\\[0.2cm]
+\\ \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\section{Repository Contents}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{9.5cm}|}
+\hline
+\textbf{Component} & \textbf{Description} \\
+\hline
+\multicolumn{2}{|l|}{\textbf{Source Code Files (3,430 Total LOC)}} \\
+\hline
+\texttt{launcher.c (183 lines)} & Cross-platform launcher with 5-option menu system (Windows/Linux support) \\
+\texttt{e-shop.c (1,307 lines)} & Customer interface: user registration, authentication, product browsing, shopping cart, order processing \\
+\texttt{admin-panel.c (1,676 lines)} & Administrative panel: dynamic product management (add/edit/delete), inventory control, sales reports, analytics \\
+\texttt{sync-tool.c (264 lines)} & Database synchronization utility for maintaining product catalog consistency between admin and customer databases \\
+\hline
+\multicolumn{2}{|l|}{\textbf{Binary Database Files (.dat format)}} \\
+\hline
+\texttt{users.dat} & Customer accounts database (XOR encrypted passwords with \texttt{my\_secret\_key}) \\
+\texttt{products.dat} & Customer-facing product catalog (dynamically updated, 10 categories) \\
+\texttt{admin\_products.dat} & Admin-side product management database with full CRUD operations (create, read, update, delete) \\
+\texttt{admin\_accounts.dat} & Admin credentials (XOR encrypted with \texttt{admin\_secret\_key\_2025}) \\
+\texttt{order\_history.dat} & Complete transaction history and order records \\
+\hline
+\multicolumn{2}{|l|}{\textbf{Documentation Files}} \\
+\hline
+\texttt{README.md} & Project overview, installation guide, usage instructions, system requirements \\
+\texttt{ADMIN\_PANEL\_DOCS.md} & Detailed admin panel user guide, features documentation, troubleshooting \\
+\hline
+\end{tabular}
+\caption{Complete GitHub Repository Structure}
+\end{table}
+
+\section{Project Statistics}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r||l|r|}
+\hline
+\textbf{Code Metric} & \textbf{Value} & \textbf{System Metric} & \textbf{Value} \\
+\hline
+Total Lines of Code & 3,430 & Functions Implemented & 40+ \\
+Source Files (.c) & 4 & Data Structures & 6 \\
+Binary Databases (.dat) & 5 & Product Categories & 10 \\
+Test Cases (All Passed) & 20/20 & Admin Features & CRUD \\
+Git Commits & 50+ & Development Period & Dec 2024 - Jan 2025 \\
+\hline
+\end{tabular}
+\caption{Project Metrics and Statistics}
+\end{table}
+
+\section{Compilation and Execution}
+
+\textbf{Windows (MinGW/GCC):}
+\begin{verbatim}
+gcc launcher.c -o launcher.exe
+gcc e-shop.c -o e-shop.exe
+gcc admin-panel.c -o admin-panel.exe
+gcc sync-tool.c -o sync-tool.exe
+\end{verbatim}
+
+\textbf{Linux/macOS (GCC):}
+\begin{verbatim}
+gcc launcher.c -o launcher
+gcc e-shop.c -o e-shop
+gcc admin-panel.c -o admin-panel
+gcc sync-tool.c -o sync-tool
+chmod +x launcher e-shop admin-panel sync-tool
+\end{verbatim}
+
+\section{System Requirements}
+
+\begin{itemize}
+    \item \textbf{Compiler:} GCC 9.0+, MinGW (Windows), Clang, or MSVC
+    \item \textbf{Operating System:} Windows 10/11, Linux (Ubuntu/Debian/Fedora), macOS 10.14+
+    \item \textbf{RAM:} 512 MB minimum (2 GB recommended for smooth operation)
+    \item \textbf{Storage:} 50 MB for application executables and database files
+\end{itemize}
+
+\section{Key Implementation Highlights}
+
+\textbf{Security Features:}
+\begin{itemize}
+    \item Dual-layer XOR encryption with role-based secret keys (defense in depth strategy)
+    \item Customer passwords encrypted with: \texttt{my\_secret\_key}
+    \item Admin passwords encrypted with: \texttt{admin\_secret\_key\_2025}
+    \item Hexadecimal password storage, buffer overflow protection, input validation
+\end{itemize}
+
+\textbf{Data Management:}
+\begin{itemize}
+    \item Binary file operations using \texttt{fread()}/\texttt{fwrite()} for performance
+    \item User-specific persistent cart files: \texttt{cart\_[userId].dat}
+    \item Automated real-time inventory updates after order placement
+    \item Cross-session data persistence with error handling
+\end{itemize}
+
+\textbf{Cross-Platform Compatibility:}
+\begin{itemize}
+    \item Conditional compilation: \texttt{\#ifdef \_WIN32} for platform detection
+    \item Windows: \texttt{start} command enables simultaneous app execution
+    \item Linux: \texttt{gnome-terminal} supports parallel process management
+    \item Unified codebase with platform-specific optimizations
+\end{itemize}
+
+\section{Testing Credentials}
+
+\textbf{Sample Admin Account and Users Account(for Admin and User Panel evaluation):}
+\begin{itemize}
+    \item Email: \texttt{test@gmail.com}
+    \item Password: \texttt{Test!2}
+\end{itemize}
+
+\textbf{Note:} Customer accounts can be created through the registration interface in e-shop.c
+
+\vspace{1.5cm}
+
+\begin{center}
+\begin{tabular}{|p{0.95\textwidth}|}
+\hline
+\centering
+\textbf{Important Note Regarding Source Code}\\[0.3cm]
+\small
+The complete source code (3,430 lines) is \textbf{not} included in this printed report to comply with page limitations. Printing all source code would add approximately 50-60 additional pages.\\[0.2cm]
+\textbf{All source code, detailed function implementations, and comprehensive code documentation are available in the GitHub repository.} Selected critical code implementations (user authentication, binary file operations, encryption, cart/order processing) are documented with explanations in Chapter 4 (Implementation and Testing).\\[0.2cm]
+Evaluators and interested parties can access the complete codebase, commit history, and development documentation at the repository URL below.\\[0.2cm]
+\\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+
+\begin{center}
+\textit{For complete source code access, updates, and detailed technical documentation:}\\[0.3cm]
+\large\textbf{\url{https://github.com/jubayer-source/e-commerce-project}}\\[0.3cm]
+\small\textit{Repository includes: Full source code $|$ Binary databases $|$ Documentation $|$ Test cases $|$ Version history}
+\end{center}

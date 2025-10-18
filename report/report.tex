@@ -1,0 +1,162 @@
+\documentclass[12pt,a4paper]{report}
+
+% Essential packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=blue,
+    pdftitle={E-Shop: A Console-Based Online Shopping System},
+    pdfauthor={Md. Jubayer Ahmad, Sorayea Akter Sara},
+}
+
+% Define custom colors for code
+\definecolor{codebackground}{RGB}{245,245,245}
+\definecolor{codekeyword}{RGB}{0,0,255}
+\definecolor{codecomment}{RGB}{0,128,0}
+\definecolor{codestring}{RGB}{163,21,21}
+\definecolor{linenumbercolor}{RGB}{128,128,128}
+\definecolor{framecolor}{RGB}{200,200,200}
+
+% Code listing setup - Professional style
+\lstset{
+    language=C,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekeyword}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestring},
+    numbers=left,
+    numberstyle=\tiny\color{linenumbercolor},
+    stepnumber=1,
+    numbersep=8pt,
+    backgroundcolor=\color{codebackground},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{framecolor},
+    tabsize=4,
+    captionpos=b,
+    breaklines=true,
+    breakatwhitespace=false,
+    escapeinside={\%*}{*)},
+    xleftmargin=0.8cm,
+    xrightmargin=0.4cm,
+    framexleftmargin=0.5cm,
+    framexrightmargin=0.5cm,
+    aboveskip=15pt,
+    belowskip=10pt
+}
+
+% Page style setup
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Chapter formatting
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{40pt}
+
+% Line spacing
+\onehalfspacing
+
+% Graphics path
+\graphicspath{{images/}}
+
+\begin{document}
+
+% Title Page (no page number)
+\pagenumbering{gobble}
+\input{preliminary/titlepage}
+
+% Preliminary pages (Roman numerals)
+\cleardoublepage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\input{preliminary/approval}
+\cleardoublepage
+
+\input{preliminary/declaration}
+\cleardoublepage
+
+\input{preliminary/dedication}
+\cleardoublepage
+
+\input{preliminary/acknowledgement}
+\cleardoublepage
+
+\input{preliminary/abstract}
+\cleardoublepage
+
+% Table of Contents
+\tableofcontents
+\cleardoublepage
+
+% List of Figures and Tables
+\listoffigures
+\listoftables
+\cleardoublepage
+
+\input{preliminary/abbreviations}
+\cleardoublepage
+
+% Main content (Arabic numerals)
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% Chapters
+\input{chapters/chapter1}
+\cleardoublepage
+
+\input{chapters/chapter2}
+\cleardoublepage
+
+\input{chapters/chapter3}
+\cleardoublepage
+
+\input{chapters/chapter4}
+\cleardoublepage
+
+\input{chapters/chapter5}
+\newpage
+
+% Bibliography
+\bibliographystyle{plain}
+\bibliography{bibliography}
+\addcontentsline{toc}{chapter}{Bibliography}
+\newpage
+
+% Appendix - Custom formatting to show "APPENDIX" in TOC and page
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{}
+\renewcommand{\thesection}{\Alph{section}}
+\input{appendix/source_code}
+
+\end{document}

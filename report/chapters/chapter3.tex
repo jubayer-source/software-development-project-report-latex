@@ -1,0 +1,708 @@
+\chapter{SYSTEM ANALYSIS AND DESIGN}
+
+\section{Introduction}
+
+This chapter presents a comprehensive analysis of the E-Shop system requirements, design specifications, and architectural decisions. It covers requirement gathering, feasibility analysis, system architecture, data flow diagrams, and database design, providing a blueprint for implementation.
+
+\section{Requirement Analysis}
+
+\subsection{Functional Requirements}
+
+Functional requirements define what the system should do:
+
+\subsubsection{User Management}
+
+\begin{itemize}
+    \item \textbf{FR1.1:} Users must be able to register with username, email, password, and contact information
+    \item \textbf{FR1.2:} Users must be able to log in using username and password
+    \item \textbf{FR1.3:} System must authenticate users and maintain session state
+    \item \textbf{FR1.4:} Users must be able to view and update their profile information
+    \item \textbf{FR1.5:} System must store user passwords securely
+\end{itemize}
+
+\subsubsection{Product Management}
+
+\begin{itemize}
+    \item \textbf{FR2.1:} System must display available products with details
+    \item \textbf{FR2.2:} Products must be organized by categories
+    \item \textbf{FR2.3:} Users must be able to search products by name or category
+    \item \textbf{FR2.4:} System must show product availability status
+    \item \textbf{FR2.5:} Administrators must be able to add new products
+    \item \textbf{FR2.6:} Administrators must be able to modify product information
+    \item \textbf{FR2.7:} Administrators must be able to delete products
+\end{itemize}
+
+\subsubsection{Shopping Cart}
+
+\begin{itemize}
+    \item \textbf{FR3.1:} Users must be able to add products to their cart
+    \item \textbf{FR3.2:} Users must be able to view their cart contents
+    \item \textbf{FR3.3:} Users must be able to modify quantities in their cart
+    \item \textbf{FR3.4:} Users must be able to remove items from their cart
+    \item \textbf{FR3.5:} System must calculate total cart value
+    \item \textbf{FR3.6:} System must validate product availability before adding to cart
+\end{itemize}
+
+\subsubsection{Order Processing}
+
+\begin{itemize}
+    \item \textbf{FR4.1:} Users must be able to place orders from their cart
+    \item \textbf{FR4.2:} System must generate unique order IDs
+    \item \textbf{FR4.3:} System must update inventory after successful orders
+    \item \textbf{FR4.4:} System must generate order confirmation with details
+    \item \textbf{FR4.5:} Users must be able to view their order history
+    \item \textbf{FR4.6:} System must store order date and status
+\end{itemize}
+
+\subsubsection{Administrative Functions}
+
+\begin{itemize}
+    \item \textbf{FR5.1:} Administrators must authenticate separately from users
+    \item \textbf{FR5.2:} Administrators must access product management functions
+    \item \textbf{FR5.3:} Administrators must view sales reports
+    \item \textbf{FR5.4:} Administrators must manage inventory levels
+    \item \textbf{FR5.5:} System must generate sales statistics and analytics
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+
+Non-functional requirements define system quality attributes:
+
+\subsubsection{Performance}
+
+\begin{itemize}
+    \item \textbf{NFR1.1:} System response time should be less than 2 seconds for standard operations
+    \item \textbf{NFR1.2:} File operations should complete within acceptable timeframes
+    \item \textbf{NFR1.3:} System should handle at least 100 products efficiently
+\end{itemize}
+
+\subsubsection{Reliability}
+
+\begin{itemize}
+    \item \textbf{NFR2.1:} System should maintain data integrity across sessions
+    \item \textbf{NFR2.2:} File operations should include error handling
+    \item \textbf{NFR2.3:} System should recover gracefully from errors
+\end{itemize}
+
+\subsubsection{Usability}
+
+\begin{itemize}
+    \item \textbf{NFR3.1:} Interface should be intuitive and easy to navigate
+    \item \textbf{NFR3.2:} System should provide clear instructions and prompts
+    \item \textbf{NFR3.3:} Error messages should be informative and helpful
+\end{itemize}
+
+\subsubsection{Security}
+
+\begin{itemize}
+    \item \textbf{NFR4.1:} Passwords should be encrypted before storage
+    \item \textbf{NFR4.2:} User input should be validated to prevent errors
+    \item \textbf{NFR4.3:} Administrative functions should be protected
+\end{itemize}
+
+\subsubsection{Maintainability}
+
+\begin{itemize}
+    \item \textbf{NFR5.1:} Code should be modular and well-documented
+    \item \textbf{NFR5.2:} System should be easy to extend with new features
+    \item \textbf{NFR5.3:} File structures should be clearly defined
+\end{itemize}
+
+\subsubsection{Portability}
+
+\begin{itemize}
+    \item \textbf{NFR6.1:} System should run on multiple operating systems
+    \item \textbf{NFR6.2:} Code should use standard C library functions
+    \item \textbf{NFR6.3:} File formats should be platform-independent
+\end{itemize}
+
+\section{Feasibility Study}
+
+\subsection{Technical Feasibility}
+
+\textbf{Assessment:} Highly feasible. The project uses standard C programming language and file handling capabilities available in all modern operating systems. Required tools and technologies are readily available and well-documented.
+
+\textbf{Technical Resources:}
+\begin{itemize}
+    \item C compiler (GCC, Clang, or MSVC)
+    \item Text editor or IDE (Visual Studio Code, Code::Blocks, Dev-C++)
+    \item Standard C libraries
+    \item File system access
+\end{itemize}
+
+\subsection{Economic Feasibility}
+
+\textbf{Assessment:} Highly feasible. The project requires minimal financial investment as all development tools are freely available.
+
+\textbf{Cost Analysis:}
+\begin{itemize}
+    \item Development tools: \$0 (open-source software)
+    \item Hardware requirements: Basic computer system
+    \item Training requirements: Basic C programming knowledge
+    \item Maintenance costs: Minimal (no licensing fees)
+\end{itemize}
+
+\subsection{Operational Feasibility}
+
+\textbf{Assessment:} Feasible with appropriate user training and documentation.
+
+\textbf{Operational Considerations:}
+\begin{itemize}
+    \item User training required for console interface
+    \item Clear documentation and help system needed
+    \item Regular data backup procedures recommended
+    \item System administration training for administrators
+\end{itemize}
+
+\subsection{Schedule Feasibility}
+
+\textbf{Assessment:} Feasible within academic semester timeframe.
+
+\textbf{Project Timeline:}
+\begin{itemize}
+    \item Week 1-2: Requirement analysis and design
+    \item Week 3-4: Core module development
+    \item Week 5-6: Feature implementation
+    \item Week 7-8: Testing and refinement
+    \item Week 9-10: Documentation and finalization
+\end{itemize}
+
+\section{System Architecture}
+
+\subsection{Overall Architecture}
+
+The E-Shop system follows a modular architecture with clear separation of concerns:
+
+\begin{figure}[H]
+    \centering
+    \begin{verbatim}
+    +----------------------------------+
+    |      Presentation Layer          |
+    |  (Console Interface/Menus)       |
+    +----------------------------------+
+                    |
+    +----------------------------------+
+    |      Business Logic Layer        |
+    |  (Processing/Validation)         |
+    +----------------------------------+
+                    |
+    +----------------------------------+
+    |      Data Access Layer           |
+    |  (File Operations)               |
+    +----------------------------------+
+                    |
+    +----------------------------------+
+    |      Data Storage Layer          |
+    |  (Text Files)                    |
+    +----------------------------------+
+    \end{verbatim}
+    \caption{System Architecture Layers}
+\end{figure}
+
+\subsection{Module Design}
+
+\subsubsection{Main Module (launcher.c)}
+
+\textbf{Purpose:} Unified entry point and application launcher
+
+\textbf{Functions:}
+\begin{itemize}
+    \item Display welcome screen with emoji-enhanced interface
+    \item Present 5-option menu: Admin Panel, E-Shop, Both Apps, Test Login, Exit
+    \item Launch e-shop.c for customer interface
+    \item Launch admin-panel.c for administrative operations
+    \item \textbf{Simultaneous execution:} Run both applications in separate terminal windows/processes
+    \item Cross-platform support (Windows: \texttt{start}, Linux: \texttt{gnome-terminal}/\texttt{xterm})
+    \item Test account credential display for quick access
+    \item Graceful program termination
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{launcher_menu.png}
+    \caption{System Launcher Interface - Main Entry Point}
+    \label{fig:launcher_menu}
+\end{figure}
+
+The launcher's unique "Both Apps" feature (Option 3) enables simultaneous execution of admin-panel and e-shop in separate terminal windows, allowing shop owners to manage inventory while monitoring customer activities in real-time. Figure \ref{fig:both_apps} demonstrates this multi-window capability.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{both_apps_running.png}
+    \caption{Simultaneous Execution - Admin Panel and E-Shop Running in Separate Terminals}
+    \label{fig:both_apps}
+\end{figure}
+
+\subsubsection{User Module (e-shop.c)}
+
+\textbf{Purpose:} Customer-facing functionality
+
+\textbf{Sub-modules:}
+\begin{itemize}
+    \item Authentication (login/register) with profile display
+    \item Product browsing across multiple categories
+    \item Shopping cart management with real-time totals
+    \item Order processing with confirmation
+    \item Profile management and order history
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{customer_dashboard.png}
+    \caption{Customer Dashboard with User Profile Information}
+    \label{fig:customer_dashboard}
+\end{figure}
+
+The system displays comprehensive product catalogs organized by brands and categories. Figure \ref{fig:product_browse1} shows the first section featuring Juba Soft, Shopja, Aarong, Yellow, and Naviforce products, while Figure \ref{fig:product_browse2} displays PRAN, Walton, Radhuni, HP, and Bashundhara products with real-time stock indicators.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{product_browse1.png}
+    \caption{Product Catalog - Part 1 (Juba Soft, Shopja, Aarong, Yellow, Naviforce)}
+    \label{fig:product_browse1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{product_browse2.png}
+    \caption{Product Catalog - Part 2 (PRAN, Walton, Radhuni, HP, Bashundhara)}
+    \label{fig:product_browse2}
+\end{figure}
+
+\subsubsection{Admin Module (admin-panel.c)}
+
+\textbf{Purpose:} Administrative operations and shop management
+
+\textbf{Sub-modules:}
+\begin{itemize}
+    \item Admin authentication with shop owner details
+    \item Product management (add/edit/delete operations)
+    \item Inventory control and stock management
+    \item Sales analytics and revenue reports
+    \item Order management and customer tracking
+    \item Database synchronization with customer system
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{admin_panel.png}
+    \caption{Admin Dashboard with Shop Owner Information (Shop ID: 16, Test Account)}
+    \label{fig:admin_panel}
+\end{figure}
+
+\subsubsection{Data Module}
+
+\textbf{Purpose:} Data persistence and retrieval using binary files
+
+\textbf{Functions:}
+\begin{itemize}
+    \item Binary file I/O operations (fread/fwrite)
+    \item Data validation and integrity checks
+    \item Record searching and updating in .dat files
+    \item Password encryption/decryption (XOR-based)
+\end{itemize}
+
+\subsubsection{Utility Module}
+
+\textbf{Purpose:} Common helper functions
+
+\textbf{Functions:}
+\begin{itemize}
+    \item Input validation and sanitization
+    \item String manipulation and formatting
+    \item Date/time handling for orders
+    \item Display formatting with emoji support
+    \item Cross-platform compatibility (Windows/Linux)
+\end{itemize}
+
+\subsubsection{Shopping Cart System}
+
+The shopping cart module provides comprehensive order management with real-time calculation and item tracking. Figure \ref{fig:cart_view} demonstrates the cart interface showing multiple items with individual subtotals and a total of 7900 Tk.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{cart_view.png}
+    \caption{Shopping Cart with Order Summary (Total: 7900 Tk with 5 items)}
+    \label{fig:cart_view}
+\end{figure}
+
+\section{Data Flow Diagrams}
+
+\subsection{Context Diagram (Level 0)}
+
+\begin{figure}[H]
+    \centering
+    \begin{verbatim}
+                 +---------------+
+                 |               |
+    Customer --->|   E-Shop      |<--- Administrator
+                 |   System      |
+                 |               |
+                 +-------+-------+
+                         |
+                         v
+                   [Data Files]
+    \end{verbatim}
+    \caption{Context Diagram}
+\end{figure}
+
+\subsection{Level 1 DFD - User Process}
+
+\begin{figure}[H]
+    \centering
+    \begin{verbatim}
+    Customer --> [Register/Login] --> [Authentication]
+                                           |
+                                           v
+                                    [Browse Products]
+                                           |
+                                           v
+                                    [Manage Cart]
+                                           |
+                                           v
+                                    [Place Order] --> [Order Storage]
+    \end{verbatim}
+    \caption{User Process Flow}
+\end{figure}
+
+\subsection{Level 1 DFD - Admin Process}
+
+\begin{figure}[H]
+    \centering
+    \begin{verbatim}
+    Admin --> [Login] --> [Authentication]
+                               |
+                               v
+              +----------------+----------------+
+              |                |                |
+              v                v                v
+    [Product Management] [Inventory] [Sales Reports]
+              |                |                |
+              v                v                v
+        [Product File]  [Product File]  [Order File]
+    \end{verbatim}
+    \caption{Admin Process Flow}
+\end{figure}
+
+\section{Database Design}
+
+Although the system uses file-based storage, data is structured following database design principles:
+
+\subsection{Data Structures}
+
+\subsubsection{User Structure}
+
+\begin{lstlisting}[language=C, caption={User Data Structure}]
+struct User {
+    int userId;
+    char username[50];
+    char email[100];
+    char password[50];  // Encrypted
+    char phone[15];
+    char address[200];
+};
+\end{lstlisting}
+
+\subsubsection{Product Structure}
+
+\begin{lstlisting}[language=C, caption={Product Data Structure}]
+struct Product {
+    int productId;
+    char name[100];
+    char category[50];
+    float price;
+    int quantity;
+    char description[300];
+};
+\end{lstlisting}
+
+\subsubsection{Cart Item Structure}
+
+\begin{lstlisting}[language=C, caption={Cart Item Data Structure}]
+struct CartItem {
+    int productId;
+    char productName[100];
+    float price;
+    int quantity;
+    float subtotal;
+};
+\end{lstlisting}
+
+\subsubsection{Order Structure}
+
+\begin{lstlisting}[language=C, caption={Order Data Structure}]
+struct Order {
+    int orderId;
+    int userId;
+    char username[50];
+    char orderDate[20];
+    float totalAmount;
+    char status[20];
+    struct CartItem items[50];
+    int itemCount;
+};
+\end{lstlisting}
+
+\subsection{File Organization}
+
+The system uses binary data files (.dat) for efficient storage and retrieval. Data is stored using C structures and file operations.
+
+\subsubsection{users.dat Format}
+
+Stores binary user records containing:
+\begin{verbatim}
+User {
+    int userId;
+    char username[50];
+    char email[50];
+    char password[50];
+    char phone[15];
+    char address[100];
+}
+\end{verbatim}
+
+\subsubsection{products.dat Format}
+
+Stores binary product records with 60+ items across 10 major categories:
+\begin{verbatim}
+Product {
+    int productId;
+    char name[100];
+    char category[50];  // e.g., "Juba Soft", "Aarong"
+    float price;         // in BDT (Tk)
+    int quantity;        // stock level (0 = OUT OF STOCK)
+    char description[300];
+}
+\end{verbatim}
+
+\textbf{Product Categories (as shown in Figures \ref{fig:product_browse1} and \ref{fig:product_browse2}):}
+\begin{itemize}
+    \item \textbf{Juba Soft:} Digital apps (Facebook 2.0, TikTokia, PDF Reader)
+    \item \textbf{Shopja:} Fashion (Hand Made Sari, Baby Frog)
+    \item \textbf{Aarong:} Traditional wear (Cotton Panjabi, Handloom Saree, Leather Bag, Khadi Kurti, Jeans)
+    \item \textbf{Yellow:} Casual wear (Casual Shirt, Jeans Pant, Graphic Tee, Hoodie, Shorts)
+    \item \textbf{Naviforce:} Watches (Analog, Digital, Chronometer, Leather Strap, Sports)
+    \item \textbf{PRAN:} Food (Fruit Bar, Noodles, Tomato Ketchup, Biscuit Pack)
+    \item \textbf{Walton:} Electronics (LED TV, Refrigerator, Washing Machine, AC, Microwave, Fan)
+    \item \textbf{Radhuni:} Spices (Turmeric, Chili, Masala Mix, Cumin Powder)
+    \item \textbf{HP:} Computer products (Laptop, Printer, Monitor, Mouse, Keyboard)
+    \item \textbf{Bashundhara:} Household (Tissue Pack, Cooking Oil, Flour, Milk Powder, Soap)
+\end{itemize}
+
+\subsubsection{order\_history.dat Format}
+
+Stores binary order records:
+\begin{verbatim}
+Order {
+    int orderId;
+    int userId;
+    char username[50];
+    char date[20];
+    float totalAmount;
+    char status[20];
+    OrderItem items[];
+}
+\end{verbatim}
+
+\subsubsection{admin\_accounts.dat \& admin\_products.dat}
+
+Admin panel maintains separate databases for administrative access control and product management.
+
+\subsection{Data Relationships}
+
+\begin{itemize}
+    \item \textbf{User-Order:} One-to-Many (one user can have multiple orders)
+    \item \textbf{Order-Product:} Many-to-Many (one order can have multiple products, one product can be in multiple orders)
+    \item \textbf{User-Cart:} One-to-One (each user has one active cart)
+\end{itemize}
+
+\section{Interface Design}
+
+\subsection{Main Menu}
+
+\begin{verbatim}
+====================================
+     Welcome to E-Shop System
+====================================
+1. Customer Login/Register
+2. Admin Login
+3. Exit
+====================================
+Enter your choice:
+\end{verbatim}
+
+\subsection{Customer Menu}
+
+\begin{verbatim}
+====================================
+        Customer Dashboard
+====================================
+1. Browse Products
+2. View Cart
+3. My Orders
+4. Profile
+5. Logout
+====================================
+Enter your choice:
+\end{verbatim}
+
+\subsection{Admin Menu}
+
+\begin{verbatim}
+====================================
+      Admin Control Panel
+====================================
+1. Manage Products
+2. View Inventory
+3. Sales Reports
+4. View Customers
+5. Logout
+====================================
+Enter your choice:
+\end{verbatim}
+
+\section{Algorithm Design}
+
+\subsection{User Registration Algorithm}
+
+\begin{verbatim}
+BEGIN
+    INPUT username, email, password, phone, address
+    VALIDATE input fields
+    CHECK if username exists
+    IF username exists THEN
+        DISPLAY "Username already taken"
+        RETURN
+    END IF
+    ENCRYPT password
+    GENERATE unique userId
+    SAVE user data to file
+    DISPLAY "Registration successful"
+END
+\end{verbatim}
+
+\subsection{Product Search Algorithm}
+
+\begin{verbatim}
+BEGIN
+    INPUT search query
+    OPEN products file
+    FOR each product in file
+        IF product name contains query OR
+           product category matches query THEN
+            ADD product to results
+        END IF
+    END FOR
+    DISPLAY results
+    CLOSE file
+END
+\end{verbatim}
+
+\subsection{Order Processing Algorithm}
+
+\begin{verbatim}
+BEGIN
+    VALIDATE cart not empty
+    CALCULATE total amount
+    GENERATE unique orderId
+    FOR each item in cart
+        CHECK product availability
+        IF quantity available THEN
+            RESERVE quantity
+        ELSE
+            DISPLAY "Product unavailable"
+            RETURN
+        END IF
+    END FOR
+    SAVE order details
+    UPDATE inventory
+    CLEAR cart
+    DISPLAY order confirmation
+END
+\end{verbatim}
+
+\section{Security Design}
+
+\subsection{Password Encryption}
+
+Simple XOR-based encryption for educational purposes:
+
+\begin{lstlisting}[language=C, caption={Password Encryption}]
+void encryptPassword(char *password, char *encrypted) {
+    int key = 7; // Simple XOR key
+    for(int i = 0; password[i] != '\0'; i++) {
+        encrypted[i] = password[i] ^ key;
+    }
+    encrypted[strlen(password)] = '\0';
+}
+\end{lstlisting}
+
+\subsection{Input Validation}
+
+\begin{itemize}
+    \item Email format validation using regular expressions
+    \item Phone number format checking
+    \item Numeric input validation for prices and quantities
+    \item String length validation to prevent buffer overflow
+\end{itemize}
+
+\section{Error Handling Strategy}
+
+\subsection{File Operation Errors}
+
+\begin{itemize}
+    \item Check file pointer after fopen()
+    \item Handle file not found scenarios
+    \item Manage file permission issues
+    \item Implement file corruption detection
+\end{itemize}
+
+\subsection{Input Errors}
+
+\begin{itemize}
+    \item Validate data types
+    \item Check range constraints
+    \item Handle unexpected input gracefully
+    \item Provide clear error messages
+\end{itemize}
+
+\subsection{Business Logic Errors}
+
+\begin{itemize}
+    \item Verify product availability
+    \item Check cart constraints
+    \item Validate order amounts
+    \item Handle concurrent access issues
+\end{itemize}
+
+\section{System Testing Plan}
+
+\subsection{Unit Testing}
+
+\begin{itemize}
+    \item Test individual functions
+    \item Verify input validation
+    \item Check file operations
+    \item Validate calculations
+\end{itemize}
+
+\subsection{Integration Testing}
+
+\begin{itemize}
+    \item Test module interactions
+    \item Verify data flow between components
+    \item Check file consistency
+\end{itemize}
+
+\subsection{System Testing}
+
+\begin{itemize}
+    \item Complete workflow testing
+    \item Performance testing
+    \item Security testing
+    \item User acceptance testing
+\end{itemize}
+
+\section{Summary}
+
+This chapter has presented a comprehensive analysis and design of the E-Shop system. The requirements analysis identified functional and non-functional requirements, feasibility study confirmed project viability, system architecture defined the structural organization, and detailed design specifications provided implementation blueprints. The next chapter will discuss the actual implementation based on these design specifications.
